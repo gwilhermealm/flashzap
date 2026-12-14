@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Carregando Catálogo...</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="icon" href="/img/icon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/landing.css">
+</head>
+<body>
+    <header>
+        <span class="material-symbols-outlined menu" onclick="abrirFecharMenu()">menu</span>
+        
+        <!-- Menu lateral (Categorias preenchidas dinamicamente pelo JS) -->
+        <div id="overlay-menu" class="menu-overlay hidden" onclick="abrirFecharMenu()"></div>
+        <aside id="menu-lateral" class="menu-close hidden">
+            <div class="menu-header">
+                <h2>Categorias</h2>
+                <button onclick="abrirFecharMenu()">X</button>
+            </div>
+            <nav class="menu-links" id="menu-categorias-dinamico">
+                <!-- O JS insere os links das categorias da loja aqui -->
+            </nav>
+        </aside>
+
+        <!-- Logo da loja (atualizada pelo JS) -->
+         <!-- No <header> -->
+        <span class="logo">
+            <img id="loja-logo-header" src="" alt="Logo da Loja" style="display: none;">
+            <strong id="loja-nome-header" style="font-size: 1.1rem; letter-spacing: 1px;"></strong>
+        </span>
+        <div class="cardcout" onclick="abrirFecharCarrinho()">
+            <span class="material-symbols-outlined carrinho">shopping_bag</span>
+            <span class="contador" id="contador">0</span>
+        </div>
+    </header>
+
+    <!-- Carrinho lateral mantido igual ao seu -->
+    <aside id="carrinho-lateral" class="cart-close hidden">
+        <div class="cart-header">
+            <h2>Seu Carrinho</h2>
+            <button onclick="abrirFecharCarrinho()">X</button>
+        </div>
+        
+        <div id="carrinho-itens">
+            <p style="text-align: center; padding: 20px;">Carrinho vazio</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="total">
+                <span>Total:</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button id="btn-finalizar" class="btn-finalizar" onclick="finalizarCarrinho()">Finalizar Pedido</button>
+        </div>
+    </aside>
+
+    <!-- Slide / Banner da loja -->
+    <section class="slider" id="loja-slider">
+        <figure id="banner-1"></figure>
+        <figure id="banner-2"></figure>
+        <figure id="banner-3"></figure>
+    </section>
+
+    <!-- Letreiro dinâmico com o nome da loja -->
+    <div class="marquee-container">
+        <div class="marquee-content" id="marquee-dinamico">
+            <div class="marquee-item">
+                <span>LOJA VIRTUAL 📱</span>
+                <span class="separator">|</span>
+                <span id="marquee-nome-loja">CARREGANDO LOJA...</span>
+                <span class="separator">|</span>
+                <span>ATENDIMENTO VIA WHATSAPP 💬</span>
+                <span class="separator">|</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra rápida de categorias (preenchida dinamicamente) -->
+    <nav class="marcas" id="nav-categorias-dinamico">
+        <!-- O JS insere "TODOS" + categorias cadastradas nos produtos -->
+    </nav>
+
+    <!-- Alternador de tamanho dos cards (mantido igual ao seu) -->
+    <div class="tamanho-cards">
+        <label for="tamanho-cards">Tamanho:</label>
+        <select id="tamanho-cards">
+            <option value="pequeno">Pequeno</option>
+            <option value="medio">Médio</option>
+            <option value="grande" selected>Grande</option>
+        </select>
+    </div>
+
+    <!-- Container único onde o JS renderiza os produtos filtrados -->
+    <main id="vitrine-produtos" class="cards-Produtos">
+        <p style="text-align: center; width: 100%; padding: 40px;">Carregando produtos...</p>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+          <!-- No <footer> -->
+            <div class="footer-logo-texto">
+                <span class="logo-footer">
+                    <img id="loja-logo-footer" src="" alt="Logo da Loja" style="display: none; width: 220px; height: 80px; object-fit: contain;">
+                    <h3 id="loja-nome-footer"></h3>
+                </span>
+            </div>
+            <div class="social-links">
+                <a id="link-instagram-loja" href="#" target="_blank" aria-label="Instagram" style="display: none;">
+                    <svg viewBox="0 0 24 24" class="icone-social">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                    </svg>
+                </a>
+                
+                <a id="link-whatsapp-loja" href="#" target="_blank" aria-label="WhatsApp">
+                    <svg viewBox="0 0 24 24" class="icone-social">
+                        <path d="M11.42 21.815l-3.286.865.882-3.2A9.852 9.852 0 012.004 12C2.004 6.486 6.49 2 12 2c5.511 0 9.996 4.486 9.996 10s-4.485 10-9.996 10a9.856 9.856 0 01-5.58-1.685l.004-.002zM12 4.053c-4.382 0-7.947 3.565-7.947 7.947 0 1.748.568 3.37 1.522 4.673l-.538 1.95 2.036-.534A7.904 7.904 0 0012 19.947c4.382 0 7.947-3.565 7.947-7.947C19.947 7.618 16.382 4.053 12 4.053zm4.208 10.87c-.23.116-1.365.674-1.576.75-.212.076-.366.115-.52.346-.153.23-.597.75-.731.904-.135.153-.269.173-.5.057-.231-.115-1.026-.379-1.955-1.205-.723-.643-1.21-1.438-1.353-1.669-.143-.23-.015-.355.1-.47.104-.103.23-.269.346-.403.115-.135.153-.23.23-.385.077-.154.039-.288-.02-.404-.057-.115-.52-1.25-.711-1.711-.188-.45-.378-.39-.52-.397-.134-.007-.288-.007-.442-.007-.154 0-.404.058-.615.289-.212.23-.808.788-.808 1.923 0 1.135.827 2.231.942 2.385.115.154 1.626 2.482 3.938 3.481.551.238 1.05.378 1.408.484.555.176 1.061.151 1.46.091.448-.067 1.365-.558 1.558-1.096.192-.538.192-.999.135-1.096-.058-.096-.212-.153-.443-.269z"/>
+                    </svg>
+                </a>
+            </div>
+       
+            <div class="footer-copyright">
+                <h3>desenvolvido por:</h3>
+                <p>&copy; <a href="https://www.instagram.com/wgtech00" target="_blank">2026 WG TECH. Todos os direitos reservados.</a></p>
+            </div>
+        </div>
+    </footer>
+   
+    <!-- Seus scripts existentes mantidos (com / no início para URL limpa) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/js/config-supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/js/script.js"></script>
+    <script src="/js/tamanho-cards.js"></script>
+</body>
+</html>

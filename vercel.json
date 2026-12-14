@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/cadastro", "destination": "/cadastro.html" },
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/:slug", "destination": "/catalogo.html" }
+  ]
+}
