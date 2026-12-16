@@ -1,11 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@100..900&display=swap');
 
 :root {
-  --cor-principal: #25D366;
-  --cor-texto-principal: #000000;
+  --cor-principal: #2b2e36;
+  --cor-texto-principal: #ffffff;
   --background-cor: #22242A;
   --background-cor-secundaria: #32353d;
   --cor-texto: #ffffff;
+}
+
+html:not(.tema-pronto) body {
+  opacity: 0;
+}
+
+body {
+  background-color: var(--background-cor);
+  color: var(--cor-texto);
+  transition: opacity 0.15s ease-in;
 }
 
 * {
@@ -14,10 +24,6 @@
   font-family: 'Lexend Zetta', Courier, monospace;
 }
 
-body {
-  background-color: var(--background-cor);
-  color: var(--cor-texto);
-}
 
 header {
   background-color: var(--cor-principal);
@@ -143,7 +149,7 @@ section,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 20%;
   display: block;
 }
 

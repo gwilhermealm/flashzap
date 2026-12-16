@@ -4,6 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="page-title">Carregando Catálogo...</title>
+    <script>
+    (function() {
+        try {
+            const params = new URLSearchParams(window.location.search);
+            const slugUrl = params.get('loja')?.toLowerCase().trim() || 
+                            window.location.pathname.replace(/^\/|\/$/g, '').toLowerCase();
+            const cache = JSON.parse(localStorage.getItem('loja_ativa_saas') || 'null');
+
+            if (cache && (!slugUrl || slugUrl === 'catalogo.html' || slugUrl === 'pagamento.html' || cache.slug === slugUrl)) {
+                const tema = cache.tema || {};
+                const modo = tema.modo || 'escuro';
+                const cor = tema.cor_principal || tema.cor_destaque || '#2b2e36';
+                const hex = cor.replace('#', '');
+                const lum = (parseInt(hex.substr(0,2),16)*299 + parseInt(hex.substr(2,2),16)*587 + parseInt(hex.substr(4,2),16)*114)/1000;
+                const root = document.documentElement;
+
+                root.style.setProperty('--cor-principal', cor);
+                root.style.setProperty('--cor-texto-principal', lum > 155 ? '#000000' : '#ffffff');
+                if (modo === 'claro') {
+                    root.style.setProperty('--background-cor', '#f4f4f6');
+                    root.style.setProperty('--background-cor-secundaria', '#ffffff');
+                    root.style.setProperty('--cor-texto', '#1a1a1a');
+                }
+                root.classList.add('tema-pronto');
+            }
+        } catch (e) {}
+    })();
+</script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <link rel="icon" href="/img/icon/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="/css/landing.css">

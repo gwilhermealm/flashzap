@@ -1,63 +1,100 @@
-/**
- * Converte qualquer imagem (File) para WebP redimensionada no navegador
- */
-async function converterParaWebP(file, maxWidth = 1000, qualidade = 0.8) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.src = URL.createObjectURL(file);
+// Converte e redimensiona uma imagem usando Canvas
+function processarImagemCanvas(arquivo, maxWidth, formato = 'image/webp', qualidade = 0.85) {
+    return new Promise((resolve, reject) => {
+        const leitor = new FileReader();
+        leitor.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                let largura = img.width;
+                let altura = img.height;
 
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      let { width, height } = img;
+                if (largura > maxWidth) {
+                    altura = Math.round((altura * maxWidth) / largura);
+                    largura = maxWidth;
+                }
 
-      // Redimensiona mantendo a proporção se passar de maxWidth
-      if (width > maxWidth) {
-        height = Math.round((height * maxWidth) / width);
-        width = maxWidth;
-      }
+                const canvas = document.createElement('canvas');
+                canvas.width = largura;
+                canvas.height = altura;
 
-      canvas.width = width;
-      canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, largura, altura);
 
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, width, height);
-
-      canvas.toBlob(
-        (blob) => {
-          URL.revokeObjectURL(img.src);
-          if (blob) resolve(blob);
-          else reject(new Error('Falha ao converter imagem para WebP'));
-        },
-        'image/webp',
-        qualidade
-      );
-    };
-
-    img.onerror = (err) => reject(err);
-  });
+                canvas.toBlob((blob) => {
+                    if (!blob) {
+                        reject(new Error('Falha ao converter imagem.'));
+                        return;
+                    }
+                    resolve(blob);
+                }, formato, qualidade);
+            };
+            img.onerror = () => reject(new Error('Arquivo de imagem inválido.'));
+            img.src = e.target.result;
+        };
+        leitor.onerror = () => reject(new Error('Erro ao ler o arquivo.'));
+        leitor.readAsDataURL(arquivo);
+    });
 }
 
-/**
- * Faz upload na pasta isolada da loja: {lojaId}/{timestamp}-{random}.webp
- */
-async function uploadImagemProduto(supabase, file, lojaId) {
-  const webpBlob = await converterParaWebP(file);
-  const nomeArquivo = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.webp`;
-  const caminhoCompleto = `${lojaId}/${nomeArquivo}`;
+// 1. Upload de Foto de Produto (WebP até 800px)
+async function uploadImagemProduto(db, arquivo, lojaId) {
+    const blobWebp = await processarImagemCanvas(arquivo, 800, 'image/webp', 0.82);
+    const nomeArquivo = `${lojaId}/produtos/${Date.now()}_${Math.random().toString(36).substring(2, 7)}.webp`;
 
-  const { error: uploadError } = await supabase.storage
-    .from('imagens_produtos')
-    .upload(caminhoCompleto, webpBlob, {
-      contentType: 'image/webp',
-      cacheControl: '31536000', // Cache de 1 ano no navegador/CDN
-      upsert: false
-    });
+    const { error } = await db.storage
+        .from('imagens_produtos')
+        .upload(nomeArquivo, blobWebp, {
+            contentType: 'image/webp',
+            upsert: false
+        });
 
-  if (uploadError) throw uploadError;
+    if (error) throw error;
 
-  const { data } = supabase.storage
-    .from('imagens_produtos')
-    .getPublicUrl(caminhoCompleto);
+    const { data } = db.storage.from('imagens_produtos').getPublicUrl(nomeArquivo);
+    return data.publicUrl;
+}
 
-  return data.publicUrl;
+// 2. Upload de Logo da Loja (PNG até 400px para preservar transparência)
+async function uploadLogoLoja(db, arquivo, lojaId) {
+    const blobPng = await processarImagemCanvas(arquivo, 400, 'image/png', 0.92);
+    const nomeArquivo = `${lojaId}/identidade/logo_${Date.now()}.png`;
+
+    const { error } = await db.storage
+        .from('imagens_produtos')
+        .upload(nomeArquivo, blobPng, {
+            contentType: 'image/png',
+            upsert: true
+        });
+
+    if (error) throw error;
+
+    const { data } = db.storage.from('imagens_produtos').getPublicUrl(nomeArquivo);
+    return data.publicUrl;
+}
+
+// 3. Upload de Banner da Loja (WebP até 1808px)
+async function uploadBannerLoja(db, arquivo, lojaId) {
+    const blobWebp = await processarImagemCanvas(arquivo, 1808, 'image/webp', 0.85);
+    const nomeArquivo = `${lojaId}/identidade/banner_${Date.now()}.webp`;
+
+    const { error } = await db.storage
+        .from('imagens_produtos')
+        .upload(nomeArquivo, blobWebp, {
+            contentType: 'image/webp',
+            upsert: true
+        });
+
+    if (error) throw error;
+
+    const { data } = db.storage.from('imagens_produtos').getPublicUrl(nomeArquivo);
+    return data.publicUrl;
+}
+
+// Extrai o caminho interno do Storage a partir da URL pública (para apagar arquivos antigos)
+function extrairCaminhoStorage(urlPublica) {
+    if (!urlPublica || typeof urlPublica !== 'string') return null;
+    const marcador = '/imagens_produtos/';
+    const indice = urlPublica.indexOf(marcador);
+    if (indice === -1) return null;
+    return decodeURIComponent(urlPublica.substring(indice + marcador.length));
 }

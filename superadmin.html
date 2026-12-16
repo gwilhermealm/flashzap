@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin | WG Tech SaaS</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 25px;
+        }
+
+        .container-admin {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-saas {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: #1e293b;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #334155;
+        }
+
+        .header-saas h1 {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .badge-master {
+            background: #25D366;
+            color: #000;
+            font-size: 0.72rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .btn-sair {
+            background: #334155;
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-sair:hover {
+            background: #475569;
+        }
+
+        /* Cards de Resumo */
+        .grid-metricas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .card-metrica {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .card-metrica span {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .card-metrica strong {
+            font-size: 1.8rem;
+            color: #ffffff;
+        }
+
+        /* Barra de Busca */
+        .barra-filtros {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .barra-filtros input,
+        .barra-filtros select {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #fff;
+            font-size: 0.92rem;
+        }
+
+        .barra-filtros input {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        /* Tabela de Lojas */
+        .tabela-wrapper {
+            background: #1e293b;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #334155;
+            font-size: 0.88rem;
+        }
+
+        th {
+            background: #0f172a;
+            color: #94a3b8;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .status-ativo { background: #14532d; color: #4ade80; }
+        .status-trial { background: #1e3a8a; color: #93c5fd; }
+        .status-expirado { background: #7f1d1d; color: #fca5a5; }
+
+        .acoes-cell {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-acao {
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+        }
+
+        .btn-ativar { background: #16a34a; }
+        .btn-trial { background: #2563eb; }
+        .btn-bloquear { background: #dc2626; }
+        .btn-zap { background: #0d9488; }
+        .btn-ver { background: #475569; }
+    </style>
+</head>
+<body>
+
+    <div class="container-admin">
+        <header class="header-saas">
+            <div>
+                <h1>
+                    WG Tech • Gestão de Clientes
+                    <span class="badge-master">SUPER ADMIN</span>
+                </h1>
+                <p id="admin-email-logado" style="font-size: 0.82rem; color: #94a3b8; margin-top: 4px;">Verificando credenciais...</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <a href="gerenciador.html" class="btn-sair" style="text-decoration: none;">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">store</span> Minha Loja
+                </a>
+                <button class="btn-sair" onclick="sairSuperAdmin()">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">logout</span> Sair
+                </button>
+            </div>
+        </header>
+
+        <!-- Métricas -->
+        <section class="grid-metricas">
+            <div class="card-metrica">
+                <span>Total de Lojas</span>
+                <strong id="metrica-total">0</strong>
+            </div>
+            <div class="card-metrica">
+                <span>Planos Ativos (Pagantes)</span>
+                <strong id="metrica-ativos" style="color: #4ade80;">0</strong>
+            </div>
+            <div class="card-metrica">
+                <span>Em Período de Teste (Trial)</span>
+                <strong id="metrica-trial" style="color: #60a5fa;">0</strong>
+            </div>
+            <div class="card-metrica">
+                <span>Expirados / Bloqueados</span>
+                <strong id="metrica-expirados" style="color: #f87171;">0</strong>
+            </div>
+        </section>
+
+        <!-- Filtros -->
+        <div class="barra-filtros">
+            <input type="text" id="busca-loja" placeholder="Buscar por nome da loja, slug ou WhatsApp..." oninput="filtrarLojas()">
+            <select id="filtro-status" onchange="filtrarLojas()">
+                <option value="TODOS">Todos os Status</option>
+                <option value="ativo">Somente Ativos</option>
+                <option value="trial">Somente em Trial</option>
+                <option value="expirado">Somente Expirados / Bloqueados</option>
+            </select>
+        </div>
+
+        <!-- Tabela -->
+        <div class="tabela-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Loja / Slug</th>
+                        <th>WhatsApp</th>
+                        <th>Status</th>
+                        <th>Expira em</th>
+                        <th>Cadastro</th>
+                        <th>Ações Rápidas</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-lojas-body">
+                    <tr><td colspan="6" style="text-align: center; padding: 30px;">Carregando lojas...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config-supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/superadmin.js"></script>
+</body>
+</html>

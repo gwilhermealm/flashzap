@@ -38,7 +38,7 @@ function calcularCorContraste(hex) {
     return luminosidade > 155 ? '#000000' : '#ffffff';
 }
 
-// 2. Aplica identidade visual (modo claro/escuro, cor principal, logo, título e letreiro)
+// 2. Aplica identidade visual (modo claro/escuro, cor principal, logo, banner, título e letreiro)
 function aplicarIdentidadeDaLoja(loja) {
     document.title = `${loja.nome} | Catálogo Online`;
 
@@ -63,6 +63,7 @@ function aplicarIdentidadeDaLoja(loja) {
     // 2. Aplica a Cor Principal da marca (Header, Faixa, Footer, Categorias e Botões)
     root.style.setProperty('--cor-principal', corPrincipal);
     root.style.setProperty('--cor-texto-principal', textoNaCorPrincipal);
+     root.classList.add('tema-pronto');
 
     // 3. Controla Logo (PNG) ou Nome em Texto no Header e Footer
     const logoHeader = document.getElementById('loja-logo-header');
@@ -159,6 +160,7 @@ async function iniciarCatalogo() {
         .single();
 
     if (erroLoja || !loja) {
+        document.documentElement.classList.add('tema-pronto');
         console.error('Erro ao buscar loja:', erroLoja?.message);
         if (vitrine) vitrine.innerHTML = '<h2 style="text-align:center; padding:40px;">Loja não encontrada 😕</h2>';
         return;
@@ -187,7 +189,9 @@ async function iniciarCatalogo() {
         id: loja.id,
         nome: loja.nome,
         slug: loja.slug,
-        whatsapp: loja.whatsapp
+        whatsapp: loja.whatsapp,
+        logo_url: loja.logo_url,
+        tema: loja.tema
     }));
 
     // Carrega o carrinho específico desta loja
@@ -227,18 +231,21 @@ function montarMenusCategorias(produtos) {
 
     if (menuLateral) {
         menuLateral.innerHTML = `<a href="#" onclick="renderizarProdutos('TODOS'); abrirFecharMenu(); return false;">TODOS</a>` +
-            categoriasUnicas.map(cat => 
-                `<a href="#" onclick="renderizarProdutos('${cat}'); abrirFecharMenu(); return false;">${cat.toUpperCase()}</a>`
-            ).join('');
+            categoriasUnicas.map(cat => {
+                const catSegura = cat.replace(/'/g, "\\'");
+                return `<a href="#" onclick="renderizarProdutos('${catSegura}'); abrirFecharMenu(); return false;">${cat.toUpperCase()}</a>`;
+            }).join('');
     }
 
     if (navMarcas) {
         navMarcas.innerHTML = `<span onclick="renderizarProdutos('TODOS')">TODOS</span>` +
-            categoriasUnicas.map(cat => 
-                `<span onclick="renderizarProdutos('${cat}')">${cat.toUpperCase()}</span>`
-            ).join('');
+            categoriasUnicas.map(cat => {
+                const catSegura = cat.replace(/'/g, "\\'");
+                return `<span onclick="renderizarProdutos('${catSegura}')">${cat.toUpperCase()}</span>`;
+            }).join('');
     }
 }
+
 
 // Renderização dos cards filtrados por categoria
 function renderizarProdutos(categoriaFiltro = 'TODOS') {
@@ -254,10 +261,10 @@ function renderizarProdutos(categoriaFiltro = 'TODOS') {
         return;
     }
 
+    const PLACEHOLDER_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%2332353d'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23888888' font-family='sans-serif' font-size='20'>Sem Foto</text></svg>";
+
     vitrine.innerHTML = filtrados.map(produto => {
         const isEsgotado = !produto.ativo;
-        // Suporta tanto o array 'imagens' (novo) quanto 'imagem_url' (antigo)
-        const PLACEHOLDER_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%2332353d'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23888888' font-family='sans-serif' font-size='20'>Sem Foto</text></svg>";
         const fotoUrl = (Array.isArray(produto.imagens) && produto.imagens.length > 0)
             ? produto.imagens[0]
             : (produto.imagem_url || PLACEHOLDER_SVG);
@@ -266,9 +273,6 @@ function renderizarProdutos(categoriaFiltro = 'TODOS') {
         const descricao = String(produto.descricao || '').replace(/[&<>"']/g, c => ({
             '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         })[c]);
-
-        // Escapa aspas simples no nome para não quebrar o onclick
-        const nomeSeguro = produto.nome.replace(/'/g, "\\'");
 
         return `
             <div class="card-produto ${isEsgotado ? 'produto-esgotado' : ''}">
@@ -288,7 +292,7 @@ function renderizarProdutos(categoriaFiltro = 'TODOS') {
                     <button 
                         class="btn-adc-carrinho" 
                         ${isEsgotado ? 'disabled' : ''}
-                        onclick="adicionarAoCarrinho('${produto.id}', '${nomeSeguro}', ${precoFinal}, '${fotoUrl}')"
+                        onclick="adicionarProdutoPorId('${produto.id}')"
                     >
                         ${isEsgotado ? 'Esgotado' : 'Adicionar ao carrinho'}
                     </button>
@@ -299,7 +303,7 @@ function renderizarProdutos(categoriaFiltro = 'TODOS') {
 }
 
 // ==========================================
-// FUNÇÕES DO CARRINHO (Mantidas e isoladas por loja)
+// FUNÇÕES DO CARRINHO (Isoladas por loja)
 // ==========================================
 
 function abrirFecharCarrinho() {
@@ -307,14 +311,36 @@ function abrirFecharCarrinho() {
     if (carrinhoEl) carrinhoEl.classList.toggle('hidden');
 }
 
-window.onclick = function(event) {
+document.addEventListener('click', function(event) {
     const carrinhoEl = document.getElementById('carrinho-lateral');
     const iconeCarrinho = document.querySelector('.cardcout');
     
-    if (carrinhoEl && iconeCarrinho && !carrinhoEl.contains(event.target) && !iconeCarrinho.contains(event.target) && !carrinhoEl.classList.contains('hidden')) {
+    if (
+        carrinhoEl && 
+        iconeCarrinho && 
+        !carrinhoEl.contains(event.target) && 
+        !iconeCarrinho.contains(event.target) && 
+        !event.target.closest('.btn-adc-carrinho') &&
+        !event.target.closest('.btn-remover-item') &&
+        !carrinhoEl.classList.contains('hidden')
+    ) {
         carrinhoEl.classList.add('hidden');
     }
-};
+});
+
+// Busca os dados direto do array produtosDaLoja pelo ID (evita erro de aspas/SVG no HTML)
+function adicionarProdutoPorId(id) {
+    const produto = produtosDaLoja.find(p => String(p.id) === String(id));
+    if (!produto) return;
+
+    const PLACEHOLDER_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><rect width='400' height='400' fill='%2332353d'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23888888' font-family='sans-serif' font-size='20'>Sem Foto</text></svg>";
+    const fotoUrl = (Array.isArray(produto.imagens) && produto.imagens.length > 0)
+        ? produto.imagens[0]
+        : (produto.imagem_url || PLACEHOLDER_SVG);
+    const precoFinal = Number(produto.preco_promocional || produto.preco);
+
+    adicionarAoCarrinho(produto.id, produto.nome, precoFinal, fotoUrl);
+}
 
 function adicionarAoCarrinho(id, nome, preco, imagem) {
     const itemExistente = carrinho.find(item => String(item.id) === String(id));
@@ -335,13 +361,15 @@ function adicionarAoCarrinho(id, nome, preco, imagem) {
     salvarCarrinho();
     atualizarInterfaceCarrinho();
     
-    const Toast = Swal.mixin({
-        toast: true,
-        position: 'top-end',
-        showConfirmButton: false,
-        timer: 1500
-    });
-    Toast.fire({ icon: 'success', title: 'Produto adicionado!' });
+    if (typeof Swal !== 'undefined') {
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 1500
+        });
+        Toast.fire({ icon: 'success', title: 'Produto adicionado!' });
+    }
 }
 
 function salvarCarrinho() {
@@ -370,7 +398,7 @@ function atualizarInterfaceCarrinho() {
                     <p style="font-size: 12px; font-weight: bold; margin: 0;">${item.nome}</p>
                     <p style="font-size: 12px; margin: 0;">${item.quantidade}x R$ ${Number(item.preco).toFixed(2).replace('.', ',')}</p>
                 </div>
-                <button onclick="removerDoCarrinho('${item.chave}')" style="background: none; border: none; color: #fb1601; cursor: pointer;">
+                <button class="btn-remover-item" onclick="removerDoCarrinho('${item.chave}')" style="background: none; border: none; color: #fb1601; cursor: pointer;">
                     <span class="material-symbols-outlined">delete</span>
                 </button>
             </div>
@@ -390,12 +418,16 @@ function removerDoCarrinho(chave) {
 
 function finalizarCarrinho() {
     if (carrinho.length === 0) {
-        Swal.fire({
-            icon: 'info',
-            title: 'Carrinho vazio',
-            text: 'Adicione pelo menos um produto antes de finalizar o pedido.',
-            confirmButtonColor: lojaAtual?.tema?.cor_principal || '#000000'
-        });
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                icon: 'info',
+                title: 'Carrinho vazio',
+                text: 'Adicione pelo menos um produto antes de finalizar o pedido.',
+                confirmButtonColor: lojaAtual?.tema?.cor_principal || '#000000'
+            });
+        } else {
+            alert('Adicione pelo menos um produto antes de finalizar o pedido.');
+        }
         return;
     }
 
@@ -403,5 +435,4 @@ function finalizarCarrinho() {
     window.location.href = `/pagamento.html?loja=${lojaAtual.slug}`;
 }
 
-document.addEventListener('DOMContentLoaded', iniciarCatalogo)
-
+document.addEventListener('DOMContentLoaded', iniciarCatalogo);

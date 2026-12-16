@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashZap Catálogo — Crie seu catálogo online e venda pelo WhatsApp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#006E2A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00C853',
+        'light-on-primary-container': '#004C1B',
+        'light-secondary': '#006D35',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#3FFF8B',
+        'light-on-secondary-container': '#007237',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F3FCEE',
+        'light-on-background': '#151E15',
+        'light-surface': '#F3FCEE',
+        'light-surface-dim': '#D3DDCF',
+        'light-surface-bright': '#F3FCEE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF6E8',
+        'light-surface-container': '#E7F1E3',
+        'light-surface-container-high': '#E1EBDD',
+        'light-surface-container-highest': '#DCE5D7',
+        'light-on-surface': '#151E15',
+        'light-surface-variant': '#D7E7D3',
+        'light-on-surface-variant': '#3C4A3C',
+        'light-outline': '#6C7B6A',
+        'light-outline-variant': '#BBCBB8',
+        'light-inverse-surface': '#2A3329',
+        'light-inverse-on-surface': '#EAF4E5',
+        'dark-primary': '#3FE56C',
+        'dark-on-primary': '#003912',
+        'dark-primary-container': '#00C853',
+        'dark-on-primary-container': '#004C1B',
+        'dark-secondary': '#7DFFA2',
+        'dark-on-secondary': '#003918',
+        'dark-secondary-container': '#05E777',
+        'dark-on-secondary-container': '#00622E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0D150D',
+        'dark-on-background': '#DCE5D7',
+        'dark-surface': '#0D150D',
+        'dark-surface-dim': '#0D150D',
+        'dark-surface-bright': '#333B32',
+        'dark-surface-container-lowest': '#081008',
+        'dark-surface-container-low': '#151E15',
+        'dark-surface-container': '#192219',
+        'dark-surface-container-high': '#242C23',
+        'dark-surface-container-highest': '#2E372E',
+        'dark-on-surface': '#DCE5D7',
+        'dark-surface-variant': '#3C4A3C',
+        'dark-on-surface-variant': '#BBCBB8',
+        'dark-outline': '#869583',
+        'dark-outline-variant': '#3C4A3C',
+        'dark-inverse-surface': '#DCE5D7',
+        'dark-inverse-on-surface': '#2A3329',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '88px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'modal-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'modal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'modal-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary selection:text-light-on-primary dark:selection:bg-dark-primary dark:selection:text-dark-on-primary">
+
+  <div id="inicio" class="min-h-screen flex flex-col">
+
+    <!-- 1. HEADER -->
+    <header class="sticky top-0 z-40 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface/95 dark:bg-dark-surface/95">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <!-- Logo à esquerda -->
+        <a href="#inicio" class="inline-flex items-center shrink-0 rounded bg-light-surface-container-lowest px-3 py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" aria-label="FlashZap Catálogo — Início">
+          <img src="imagens/Gemini_Generated_Image (4).png" alt="FlashZap Catálogo" class="w-auto h-8 object-contain">
+        </a>
+
+        <!-- Menu de navegação Desktop -->
+        <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Navegação principal">
+          <a href="#inicio" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Início</span>
+          </a>
+          <a href="#tutoriais" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Tutoriais</span>
+          </a>
+          <a href="#planos" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Planos</span>
+          </a>
+          <a href="login.html" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+            <span>Entrar</span>
+          </a>
+        </nav>
+
+        <!-- Botão de destaque + Menu Mobile -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#criar-loja" data-editable-link="signup" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg whitespace-nowrap transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span data-design-text-token="label-lg">Criar minha loja</span>
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <nav id="mobile-nav-drawer" hidden class="md:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-page-margin py-gutter-md flex flex-col gap-gutter-md" aria-label="Navegação mobile">
+        <a href="#inicio" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-1">Início</a>
+        <a href="#tutoriais" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">Tutoriais</a>
+        <a href="#planos" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant py-1">Planos</a>
+        <a href="login.html" class="font-label text-label-lg text-light-primary dark:text-dark-primary py-1">Já tenho conta (Entrar)</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. SEÇÃO PRINCIPAL – CENTRAL DE TUTORIAIS -->
+      <section id="tutoriais" class="py-section-md lg:py-section-lg bg-light-surface dark:bg-dark-surface">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+
+          <!-- Cabeçalho da Central de Tutoriais -->
+          <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-gutter-md">
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-sm px-4 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-primary/40 dark:border-dark-primary/40 text-light-primary dark:text-dark-primary font-mono text-mono-sm">
+              <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+              <span data-design-text-token="mono-sm">CENTRAL DE TUTORIAIS</span>
+            </span>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              <span data-design-text-token="display-lg">Aprenda a criar e gerenciar sua loja online</span>
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl text-pretty">
+              <span data-design-text-token="body-lg">Preparamos tutoriais rápidos e práticos para você aproveitar todos os recursos da sua loja e começar a vender pelo WhatsApp.</span>
+            </p>
+          </div>
+
+          <!-- Grade de 4 Cards de Tutoriais (Desktop: 4 | Tablet: 2 | Mobile: 1) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+
+            <!-- CARD 01 -->
+            <article role="button" tabindex="0" data-tutorial-trigger data-module="MÓDULO 01" data-title="Criando sua loja facilmente" data-video-type="youtube" data-video-url="" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary cursor-pointer">
+              <div class="relative aspect-video w-full overflow-hidden rounded bg-light-surface-container-highest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmmgQCev-gwKB4G1PkV4xbK4gdUKQBWGkogZxbzVXpmouaiBHjX55PTGgzIqbCPlW6W6y4RnoceegF49Vw66-kSf1FZk9RWdI2tEo6Nf-Q7fMaqHMKyFtArRkP9jSe2XjedKOtqN2FC3fV15grydv2zcY0gKizVDP1vqRREnR5nPcxY14OZkSS8J1gH2cQkbUuIri_n2igkzamXU3idIF6l1MubZhOQGFYApJIF9lyhur8q0N_onmKr5A" alt="Miniatura do tutorial Módulo 01: Criando sua loja facilmente" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                <div class="absolute inset-0 bg-dark-background/35 flex items-center justify-center">
+                  <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-md transition-transform duration-state-change ease-state-change group-hover:scale-110">
+                    <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm flex-1">
+                <span class="self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary font-mono text-mono-sm">
+                  <span data-design-text-token="mono-sm">MÓDULO 01</span>
+                </span>
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface text-balance">
+                  <span data-design-text-token="title-md">Criando sua loja facilmente</span>
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  <span data-design-text-token="body-md">Aprenda a criar sua loja online e cadastrar suas primeiras informações.</span>
+                </p>
+              </div>
+            </article>
+
+            <!-- CARD 02 -->
+            <article role="button" tabindex="0" data-tutorial-trigger data-module="MÓDULO 02" data-title="Gerenciando e configurando sua loja" data-video-type="youtube" data-video-url="" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary cursor-pointer">
+              <div class="relative aspect-video w-full overflow-hidden rounded bg-light-surface-container-highest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbrg7buobzY3kURVYW4gIWtPwDnc4PcCQfH77JLCKO6xm_vN6JvmHh5LRzDlFdni_JSI7Xw2wW_XZcjiuJ3ZWj9wGGdtR27MwzEJVOa92cJysQi4-IvJLZfrwAiOrr_dcNJnn5keKRyrS1-bM1EdOqtTkYORZcpO0JP7CadG38BEL3dMv1AG6RXtNWzqSEgG0py_kQezJc3FSl1auhubhfvIEpebW-mYoXsAaQKFm9uiNOoDWJoT4qQns" alt="Miniatura do tutorial Módulo 02: Gerenciando e configurando sua loja" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                <div class="absolute inset-0 bg-dark-background/35 flex items-center justify-center">
+                  <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-md transition-transform duration-state-change ease-state-change group-hover:scale-110">
+                    <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1">play_arrow</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm flex-1">
+                <span class="self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary font-mono text-mono-sm">
+                  <span data-design-text-token="mono-sm">MÓDULO 02</span>
+                </span>
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface text-balance">
+                  <span data-design-text-token="title-md">Gerenciando e configurando sua loja</span>
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  <span data-design-text-token="body-md">Conheça as configurações, personalize sua loja e gerencie seus produtos.</span>
+                </p>
+              </div>
+            </article>
+
+            <!-- CARD 03 -->
+            <article role="button" tabindex="0" data-tutorial-trigger data-module="MÓDULO 03" data-title="Como seu cliente realiza uma compra" data-video-type="youtube" data-video-url="" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary cursor-pointer">
+              <div class="relative aspect-video w-full overflow-hidden rounded bg-light-surface-container-highest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJnxBr0M98jT5ED3ig2kdBt41Cc9ah2fYj4qXTzZQNKWp8VP4oj8FMc14BRNdz7GBewLAf4iPFksVNDJ-843-6gjKT3M8WoX0lmzwH00qtXDpd3I1IBtfOdCSW9PWjXZd-oRhtWfsa5AaLDTSCWOoAPCCVtavuTmGm4QSo6LruhWaApO3gNNQrK8maVtA7enEvk7IV77ITfu4vle77Djj0cuDQzR35zXFNM5hDomuyJZFvYJhzOpuIEKc" alt="Miniatura do tutorial Módulo 03: Como seu cliente realiza uma compra" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                <div class="absolute inset-0 bg-dark-background/35 flex items-center justify-center">
+                  <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-md transition-transform duration-state-change ease-state-change group-hover:scale-110">
+                    <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1">play_arrow</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm flex-1">
+                <span class="self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary font-mono text-mono-sm">
+                  <span data-design-text-token="mono-sm">MÓDULO 03</span>
+                </span>
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface text-balance">
+                  <span data-design-text-token="title-md">Como seu cliente realiza uma compra</span>
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  <span data-design-text-token="body-md">Veja como funciona a experiência de compra do cliente dentro do catálogo online.</span>
+                </p>
+              </div>
+            </article>
+
+            <!-- CARD 04 -->
+            <article role="button" tabindex="0" data-tutorial-trigger data-module="MÓDULO 04" data-title="Como recebo meus pedidos pelo WhatsApp?" data-video-type="youtube" data-video-url="" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="group h-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md transition-transform duration-card-hover ease-card-hover hover:-translate-y-1 hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary cursor-pointer">
+              <div class="relative aspect-video w-full overflow-hidden rounded bg-light-surface-container-highest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5rzD_CNqzfVlPs3UoFkdDrr_PwcUMnX7Y7ksGnCOs2KrNHh_TbDExrXcydFh_OK8B7Pe3f8REABJaSpd9aW1NYCK2jurTpSLWF9UXAmbfS4Ra_Ke-eZ0561Z5wnu5dUHH93KIf4PagHKtQgXBC6gwBTp1Q657peXnF_95yzCy1gvUB8ATdBg-SA3H4Z8WKliJUa-w44-rA5GOs2GbYQGqdxNMTUTexJ7Nd-emyloMo7BQqss81tDnlA" alt="Miniatura do tutorial Módulo 04: Como recebo meus pedidos pelo WhatsApp?" class="w-full h-full object-cover transition-transform duration-card-hover ease-card-hover group-hover:scale-105">
+                <div class="absolute inset-0 bg-dark-background/35 flex items-center justify-center">
+                  <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-md transition-transform duration-state-change ease-state-change group-hover:scale-110">
+                    <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1">play_arrow</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm flex-1">
+                <span class="self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary font-mono text-mono-sm">
+                  <span data-design-text-token="mono-sm">MÓDULO 04</span>
+                </span>
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface text-balance">
+                  <span data-design-text-token="title-md">Como recebo meus pedidos pelo WhatsApp?</span>
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  <span data-design-text-token="body-md">Entenda como os pedidos realizados pelos clientes chegam diretamente ao seu WhatsApp.</span>
+                </p>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Área de Suporte logo após os quatro módulos -->
+          <div class="rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md md:p-gutter-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary/15 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary" aria-hidden="true">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"></path>
+                  </svg>
+                </span>
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  <span data-design-text-token="title-lg">Precisa de ajuda para configurar sua loja?</span>
+                </h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                <span data-design-text-token="body-md">Se você tiver dificuldades para criar ou configurar seu catálogo online, nossa equipe pode ajudar você diretamente pelo WhatsApp.</span>
+              </p>
+            </div>
+
+            <a href="https://wa.me/5585997897220?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20para%20configurar%20minha%20loja%20no%20FlashZap%20Cat%C3%A1logo." target="_blank" rel="noopener noreferrer" data-editable-whatsapp="support" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="shrink-0 w-full lg:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-sm sm:px-gutter-md py-3 rounded border border-light-primary dark:border-dark-primary bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary/15 dark:hover:bg-dark-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <svg class="w-5 h-5 fill-current text-light-primary dark:text-dark-primary shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"></path>
+              </svg>
+              <span data-design-text-token="label-md">Ajuda para configurar minha loja</span>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. SEÇÃO DE PLANOS E ASSINATURAS -->
+      <section id="planos" class="py-section-md lg:py-section-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+
+          <div class="max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-md">
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              <span data-design-text-token="headline-lg">Escolha o plano ideal para seu negócio</span>
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              <span data-design-text-token="body-lg">Comece a vender online com seu próprio catálogo digital.</span>
+            </p>
+          </div>
+
+          <!-- Grade de planos -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- PLANO MENSAL -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                    <span data-design-text-token="title-lg">Mensal</span>
+                  </h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span data-design-text-token="body-sm">7 dias grátis</span>
+                  </p>
+                </header>
+
+                <div class="py-gutter-sm border-y border-light-outline-variant dark:border-dark-outline-variant">
+                  <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                    <span data-design-text-token="headline-md">R$ 29,99</span>
+                  </p>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-sm">
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md" aria-hidden="true">check_circle</span>
+                    <span>Catálogo online interativo</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md" aria-hidden="true">check_circle</span>
+                    <span>Gerenciador online</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md" aria-hidden="true">check_circle</span>
+                    <span>Suporte gratuito 24 horas</span>
+                  </li>
+                </ul>
+              </div>
+
+              <footer>
+                <a href="#contratar-plano-1" data-editable-link="plan-1" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-light-primary dark:hover:border-dark-primary">
+                  <span data-design-text-token="label-lg">Começar agora</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- PLANO SEMESTRAL (RECOMENDADO) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-light-surface-container-high dark:bg-dark-surface-container border-2 border-light-primary dark:border-dark-primary p-gutter-lg flex flex-col justify-between gap-gutter-lg shadow-[0_0_28px_rgba(63,229,108,0.14)]">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                      <span data-design-text-token="title-lg">Semestral</span>
+                    </h3>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-primary/15 dark:bg-dark-primary/15 border border-light-primary/40 dark:border-dark-primary/40 text-light-primary dark:text-dark-primary font-label text-label-md">
+                      <span data-design-text-token="label-md">Recomendado</span>
+                    </span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span data-design-text-token="body-sm">Pagamento semestral</span>
+                  </p>
+                </header>
+
+                <div class="py-gutter-sm border-y border-light-primary/30 dark:border-dark-primary/30">
+                  <p class="font-headline text-headline-md text-light-primary dark:text-dark-primary tabular-nums">
+                    <span data-design-text-token="headline-md">R$ 149,99</span>
+                  </p>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-sm">
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                    <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md" aria-hidden="true">check_circle</span>
+                    <span>Catálogo online interativo</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                    <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md" aria-hidden="true">check_circle</span>
+                    <span>Gerenciador online</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                    <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md" aria-hidden="true">check_circle</span>
+                    <span>Suporte gratuito 24 horas</span>
+                  </li>
+                </ul>
+              </div>
+
+              <footer>
+                <a href="#contratar-plano-recomendado" data-editable-link="plan-recommended" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-transform duration-state-change hover:scale-[1.02] active:scale-[0.98]">
+                  <span data-design-text-token="label-lg">Começar agora</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- PLANO ANUAL -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg md:col-span-2 lg:col-span-1">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                    <span data-design-text-token="title-lg">Anual</span>
+                  </h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span data-design-text-token="body-sm">Pagamento anual</span>
+                  </p>
+                </header>
+
+                <div class="py-gutter-sm border-y border-light-outline-variant dark:border-dark-outline-variant">
+                  <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                    <span data-design-text-token="headline-md">R$ 299,99</span>
+                  </p>
+                </div>
+
+                <ul class="flex flex-col gap-gutter-sm">
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md" aria-hidden="true">check_circle</span>
+                    <span>Catálogo online interativo</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md" aria-hidden="true">check_circle</span>
+                    <span>Gerenciador online</span>
+                  </li>
+                  <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-md" aria-hidden="true">check_circle</span>
+                    <span>Suporte gratuito 24 horas</span>
+                  </li>
+                </ul>
+              </div>
+
+              <footer>
+                <a href="#contratar-plano-3" data-editable-link="plan-3" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-light-primary dark:hover:border-dark-primary">
+                  <span data-design-text-token="label-lg">Começar agora</span>
+                </a>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SEÇÃO DE CHAMADA PARA AÇÃO + FORMULÁRIO DE CADASTRO EXPANSÍVEL + AJUDA -->
+      <section id="criar-loja" class="py-section-md lg:py-section-lg bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-3xl mx-auto px-page-margin flex flex-col items-center text-center gap-gutter-lg">
+
+          <div class="flex flex-col items-center gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-sm px-4 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-primary/40 dark:border-dark-primary/40 text-light-primary dark:text-dark-primary font-mono text-mono-sm">
+              7 DIAS GRÁTIS PARA TESTAR • SEM CARTÃO
+            </span>
+
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              <span data-design-text-token="headline-lg">Sua loja online está a poucos passos de começar!</span>
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl text-pretty">
+              <span data-design-text-token="body-lg">Organize seus produtos, compartilhe seu catálogo e receba pedidos diretamente pelo WhatsApp.</span>
+            </p>
+          </div>
+
+          <!-- Botão principal que EXPANDE o formulário de cadastro -->
+          <div class="w-full max-w-md flex flex-col items-center gap-gutter-sm">
+            <button id="signup-toggle-btn" type="button" aria-expanded="false" aria-controls="signup-accordion-panel" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-4 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg shadow-[0_0_24px_rgba(63,229,108,0.22)] transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span data-design-text-token="label-lg">Quero criar minha loja</span>
+              <span id="signup-toggle-icon" class="material-symbols-outlined transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </button>
+
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              <span data-design-text-token="body-sm">Comece agora e tenha seu catálogo online pronto para compartilhar com seus clientes.</span>
+            </p>
+          </div>
+
+          <!-- PAINEL EXPANSÍVEL DE CADASTRO DA LOJA -->
+          <div id="signup-accordion-panel" hidden class="w-full max-w-xl text-left rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-primary dark:border-dark-primary p-gutter-lg shadow-[0_0_32px_rgba(63,229,108,0.12)] flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-md">
+              <h3 id="titulo-cadastro" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                Crie seu Catálogo Online
+              </h3>
+              <p id="subtitulo-cadastro" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Preencha os dados abaixo para liberar seu painel e vitrine imediatamente.
+              </p>
+            </div>
+
+            <form id="form-cadastro" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <!-- E-mail -->
+                <div id="grupo-email" class="flex flex-col gap-gutter-xs">
+                  <label for="cad-email" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                    Seu E-mail
+                  </label>
+                  <input id="cad-email" type="email" placeholder="voce@email.com" required class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 px-3.5 py-2.5 font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </div>
+
+                <!-- Senha -->
+                <div id="grupo-senha" class="flex flex-col gap-gutter-xs">
+                  <label for="cad-senha" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                    Crie uma Senha
+                  </label>
+                  <input id="cad-senha" type="password" placeholder="Mín. 6 caracteres" minlength="6" required class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 px-3.5 py-2.5 font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </div>
+
+                <!-- Nome da Loja -->
+                <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                  <label for="cad-nome-loja" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                    Nome da sua Loja
+                  </label>
+                  <input id="cad-nome-loja" type="text" placeholder="Ex: Studio Bella Moda" required oninput="gerarSlugAutomatico(this.value)" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 px-3.5 py-2.5 font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </div>
+
+                <!-- Slug -->
+                <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                  <label for="cad-slug" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                    Link da Loja (Slug)
+                  </label>
+                  <input id="cad-slug" type="text" placeholder="ex: studio-bella-moda" required oninput="limparSlugManual(this)" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 px-3.5 py-2.5 font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Seu endereço será: <strong id="preview-url-loja" class="text-light-primary dark:text-dark-primary font-mono">seusite.com/sua-loja</strong>
+                  </p>
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+                  <label for="cad-whatsapp" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                    WhatsApp para Receber Pedidos
+                  </label>
+                  <input id="cad-whatsapp" type="tel" placeholder="(85) 99999-8888" required class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 px-3.5 py-2.5 font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </div>
+
+                <!-- Tema da Vitrine -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cad-modo" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                    Tema da Vitrine
+                  </label>
+                  <select id="cad-modo" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface px-3.5 py-2.5 font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                    <option value="escuro">Modo Escuro</option>
+                    <option value="claro">Modo Claro</option>
+                  </select>
+                </div>
+
+                <!-- Cor Principal -->
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="cad-cor" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                    Cor Principal
+                  </label>
+                  <input id="cad-cor" type="color" value="#3FE56C" class="w-full h-[46px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest p-1 cursor-pointer">
+                </div>
+              </div>
+
+              <button type="submit" id="btn-criar-loja" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-transform duration-state-change hover:scale-[1.01] active:scale-[0.99]">
+                <span>Criar Minha Loja Agora</span>
+                <span class="material-symbols-outlined">rocket_launch</span>
+              </button>
+
+              <p class="text-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Já possui uma loja? <a href="login.html" class="font-label text-light-primary dark:text-dark-primary underline underline-offset-4">Fazer login</a>
+              </p>
+            </form>
+          </div>
+
+          <!-- Opção secundária: "Não conseguiu criar sua loja?" (recolhida inicialmente) -->
+          <div class="w-full max-w-xl flex flex-col items-center gap-gutter-md pt-gutter-sm">
+            <button id="trouble-toggle-btn" type="button" aria-expanded="false" aria-controls="trouble-accordion-panel" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary underline underline-offset-4 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded px-2 py-1">
+              <span data-design-text-token="label-md">Não conseguiu criar sua loja?</span>
+              <span id="trouble-toggle-icon" class="material-symbols-outlined text-title-md transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </button>
+
+            <!-- Área expansível de Ajuda -->
+            <div id="trouble-accordion-panel" hidden class="w-full text-left rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                  <span data-design-text-token="title-md">Vamos ajudar você!</span>
+                </h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  <span data-design-text-token="body-md">Conte para nós onde está encontrando dificuldades. Nossa equipe entrará em contato para ajudar você a colocar sua loja no ar.</span>
+                </p>
+              </div>
+
+              <form id="support-help-form" novalidate class="flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="help-name" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                    Nome completo
+                  </label>
+                  <input id="help-name" name="fullName" type="text" required placeholder="Digite seu nome completo" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 px-3.5 py-2.5 font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="help-whatsapp" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                    Número de WhatsApp
+                  </label>
+                  <input id="help-whatsapp" name="whatsapp" type="tel" required placeholder="(00) 00000-0000" class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 px-3.5 py-2.5 font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="help-difficulty" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                    Qual dificuldade você está enfrentando?
+                  </label>
+                  <select id="help-difficulty" name="difficulty" required class="w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface px-3.5 py-2.5 font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+                    <option value="">Selecione uma opção</option>
+                    <option value="Não consigo criar minha conta.">Não consigo criar minha conta.</option>
+                    <option value="Não consigo configurar minha loja.">Não consigo configurar minha loja.</option>
+                    <option value="Estou com dificuldades para cadastrar produtos.">Estou com dificuldades para cadastrar produtos.</option>
+                    <option value="Não consigo configurar meu WhatsApp.">Não consigo configurar meu WhatsApp.</option>
+                    <option value="Outra dificuldade.">Outra dificuldade.</option>
+                  </select>
+                </div>
+
+                <p id="support-form-feedback" hidden class="font-body text-body-sm rounded px-3 py-2"></p>
+
+                <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-primary dark:border-dark-primary bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-primary/15 dark:hover:bg-dark-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                  <svg class="w-5 h-5 fill-current text-light-primary dark:text-dark-primary shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"></path>
+                  </svg>
+                  <span data-design-text-token="label-lg">Solicitar ajuda</span>
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. FOOTER -->
+    <footer class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-start">
+          <!-- Logo e descrição -->
+          <div class="flex flex-col items-start gap-gutter-sm">
+            <a href="#inicio" class="inline-flex items-center rounded bg-light-surface-container-lowest px-3 py-1.5" aria-label="FlashZap Catálogo">
+              <img src="imagens/Gemini_Generated_Image (4).png" alt="Logo FlashZap" class="h-7 w-auto object-contain">
+            </a>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-xs">
+              Seu catálogo online pronto para receber pedidos organizados diretamente no WhatsApp.
+            </p>
+          </div>
+
+          <!-- Links de navegação + Legal -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <h4 class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Navegação</h4>
+              <a href="#inicio" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Início</a>
+              <a href="#tutoriais" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Tutoriais</a>
+              <a href="#planos" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Planos</a>
+            </div>
+            <div class="flex flex-col gap-gutter-sm">
+              <h4 class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Institucional</h4>
+              <a href="#termos-de-uso" data-editable-link="terms" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Termos de uso</a>
+              <a href="#politica-de-privacidade" data-editable-link="privacy" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Política de privacidade</a>
+            </div>
+          </div>
+
+          <!-- Informações de contato -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h4 class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Contato</h4>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">wgtech035@gmail.com</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">55 85 99789-7220</p>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            © 2026 FlashZap Catálogo. Todos os direitos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- MODAL DE VÍDEO DOS TUTORIAIS -->
+  <div id="tutorial-video-modal" hidden class="fixed inset-0 z-50 bg-dark-background/85 flex items-center justify-center p-page-margin" role="dialog" aria-modal="true" aria-labelledby="modal-video-title">
+    <div class="w-full max-w-3xl rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="modal-video-module" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary"></span>
+          <h3 id="modal-video-title" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface"></h3>
+        </div>
+        <button id="modal-video-close" type="button" aria-label="Fechar vídeo" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div id="modal-video-container" class="aspect-video w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center p-gutter-lg text-center">
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Área reservada para vídeo (YouTube ou arquivo MP4). Configure o atributo <code class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">data-video-url</code> no card correspondente.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bibliotecas e Configuração do Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config-supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script>
+    // =========================================================
+    // 1. CONFIGURAÇÕES GERAIS DA LANDING PAGE
+    // =========================================================
+    const FLASHZAP_CONFIG = {
+      whatsappSupportNumber: '5585997897220',
+      supportEndpointUrl: '',
+      signupUrl: '#criar-loja',
+      loginUrl: 'login.html'
+    };
+
+    // Menu mobile
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+    if (mobileMenuToggle && mobileNavDrawer) {
+      mobileMenuToggle.addEventListener('click', () => {
+        const isExpanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+        mobileMenuToggle.setAttribute('aria-expanded', String(!isExpanded));
+        mobileNavDrawer.hidden = isExpanded;
+      });
+    }
+
+    // =========================================================
+    // 2. EXPANSÃO DO FORMULÁRIO DE CADASTRO ("Quero criar minha loja")
+    // =========================================================
+    const signupToggleBtn = document.getElementById('signup-toggle-btn');
+    const signupPanel = document.getElementById('signup-accordion-panel');
+    const signupIcon = document.getElementById('signup-toggle-icon');
+
+    function abrirFormularioCadastro() {
+      if (!signupPanel) return;
+      signupPanel.hidden = false;
+      if (signupToggleBtn) signupToggleBtn.setAttribute('aria-expanded', 'true');
+      if (signupIcon) signupIcon.style.transform = 'rotate(180deg)';
+      signupPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => {
+        document.getElementById('cad-email')?.focus();
+      }, 300);
+    }
+
+    if (signupToggleBtn && signupPanel) {
+      signupToggleBtn.addEventListener('click', () => {
+        const isExpanded = signupToggleBtn.getAttribute('aria-expanded') === 'true';
+        signupToggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+        signupPanel.hidden = isExpanded;
+        if (signupIcon) {
+          signupIcon.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+        }
+        if (!isExpanded) {
+          setTimeout(() => document.getElementById('cad-email')?.focus(), 150);
+        }
+      });
+    }
+
+    // Faz o botão "Criar minha loja" do Header e os botões "Começar agora" dos Planos abrirem o formulário
+    document.querySelectorAll('a[href="#criar-loja"], a[href^="#contratar-plano"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        abrirFormularioCadastro();
+      });
+    });
+
+    // =========================================================
+    // 3. LÓGICA DO CADASTRO DE LOJA
+    // =========================================================
+    let slugEditadoManualmente = false;
+
+    function normalizarSlug(texto) {
+      return String(texto || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+    }
+
+    function atualizarPreviewUrl(slug) {
+      const preview = document.getElementById('preview-url-loja');
+      const dominio = window.location.host || 'seusite.com';
+      if (preview) {
+        preview.textContent = `${dominio}/${slug || 'sua-loja'}`;
+      }
+    }
+
+    function gerarSlugAutomatico(nomeLoja) {
+      if (slugEditadoManualmente) return;
+      const slugGerado = normalizarSlug(nomeLoja);
+      const inputSlug = document.getElementById('cad-slug');
+      if (inputSlug) inputSlug.value = slugGerado;
+      atualizarPreviewUrl(slugGerado);
+    }
+
+    function limparSlugManual(input) {
+      slugEditadoManualmente = true;
+      input.value = normalizarSlug(input.value);
+      atualizarPreviewUrl(input.value);
+    }
+
+    const formCadastro = document.getElementById('form-cadastro');
+    if (formCadastro) {
+      formCadastro.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const btnSubmit = document.getElementById('btn-criar-loja');
+        const email = document.getElementById('cad-email').value.trim();
+        const senha = document.getElementById('cad-senha').value;
+        const nomeLoja = document.getElementById('cad-nome-loja').value.trim();
+        const slug = normalizarSlug(document.getElementById('cad-slug').value);
+        const whatsappLimpo = document.getElementById('cad-whatsapp').value.replace(/\D/g, '');
+        const modo = document.getElementById('cad-modo').value || 'escuro';
+        const corPrincipal = document.getElementById('cad-cor').value || '#3FE56C';
+
+        if (!email || !senha || !nomeLoja || !slug || whatsappLimpo.length < 10) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Preencha todos os campos',
+            text: 'Verifique seu e-mail, senha, nome da loja, link (slug) e WhatsApp com DDD.'
+          });
+          return;
+        }
+
+        const textoOriginalBtn = btnSubmit.innerHTML;
+        btnSubmit.disabled = true;
+        btnSubmit.innerHTML = '<span>Criando sua loja...</span>';
+
+        try {
+          const { data: slugExistente } = await db
+            .from('lojas')
+            .select('id')
+            .eq('slug', slug)
+            .maybeSingle();
+
+          if (slugExistente) {
+            throw new Error('SLUG_EM_USO');
+          }
+
+          const { data: authData, error: authError } = await db.auth.signUp({
+            email,
+            password: senha
+          });
+
+          if (authError) throw authError;
+
+          const user = authData?.user;
+          if (!user) {
+            throw new Error('Não foi possível obter os dados do usuário criado.');
+          }
+
+          const trialExpiraEm = new Date();
+          trialExpiraEm.setDate(trialExpiraEm.getDate() + 7);
+
+          const { error: erroLoja } = await db
+            .from('lojas')
+            .upsert(
+              {
+                owner_id: user.id,
+                nome: nomeLoja,
+                slug: slug,
+                whatsapp: whatsappLimpo,
+                tema: {
+                  modo: modo,
+                  cor_principal: corPrincipal
+                },
+                plano_status: 'trial',
+                trial_expira_em: trialExpiraEm.toISOString()
+              },
+              { onConflict: 'owner_id' }
+            );
+
+          if (erroLoja) throw erroLoja;
+
+          await Swal.fire({
+            icon: 'success',
+            title: 'Loja criada com sucesso!',
+            text: 'Você ganhou 7 dias grátis. Vamos abrir seu painel gerenciador agora!',
+            timer: 2000,
+            showConfirmButton: false
+          });
+
+          window.location.href = 'gerenciador.html';
+
+        } catch (err) {
+          console.error('Erro no cadastro:', err);
+
+          if (err.message === 'SLUG_EM_USO' || err.message?.includes('lojas_slug_key')) {
+            Swal.fire({
+              icon: 'warning',
+              title: 'Link já em uso',
+              text: 'Esse endereço de loja já existe. Escolha outro nome no campo "Link da Loja".'
+            });
+          } else if (err.message?.includes('User already registered')) {
+            Swal.fire({
+              icon: 'info',
+              title: 'E-mail já cadastrado',
+              text: 'Este e-mail já possui conta. Clique em "Fazer login" para acessar seu painel.'
+            });
+          } else {
+            Swal.fire({
+              icon: 'error',
+              title: 'Não foi possível criar a loja',
+              text: err.message || 'Tente novamente em instantes.'
+            });
+          }
+        } finally {
+          btnSubmit.disabled = false;
+          btnSubmit.innerHTML = textoOriginalBtn;
+        }
+      });
+    }
+
+    // =========================================================
+    // 4. ACCORDION DE AJUDA ("Não conseguiu criar sua loja?")
+    // =========================================================
+    const troubleToggleBtn = document.getElementById('trouble-toggle-btn');
+    const troublePanel = document.getElementById('trouble-accordion-panel');
+    const troubleIcon = document.getElementById('trouble-toggle-icon');
+    if (troubleToggleBtn && troublePanel) {
+      troubleToggleBtn.addEventListener('click', () => {
+        const isExpanded = troubleToggleBtn.getAttribute('aria-expanded') === 'true';
+        troubleToggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+        troublePanel.hidden = isExpanded;
+        if (troubleIcon) {
+          troubleIcon.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+        }
+      });
+    }
+
+    const supportForm = document.getElementById('support-help-form');
+    const formFeedback = document.getElementById('support-form-feedback');
+    if (supportForm && formFeedback) {
+      supportForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const fullName = document.getElementById('help-name').value.trim();
+        const whatsapp = document.getElementById('help-whatsapp').value.trim();
+        const difficulty = document.getElementById('help-difficulty').value.trim();
+
+        if (!fullName || !whatsapp || !difficulty) {
+          formFeedback.hidden = false;
+          formFeedback.className = 'font-body text-body-sm rounded px-3 py-2 bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container';
+          formFeedback.textContent = 'Preencha seu nome completo, número de WhatsApp e selecione a dificuldade.';
+          return;
+        }
+
+        const message = `Olá! Preciso de ajuda no FlashZap Catálogo.\nNome: ${fullName}\nWhatsApp: ${whatsapp}\nDificuldade: ${difficulty}`;
+        formFeedback.hidden = false;
+        formFeedback.className = 'font-body text-body-sm rounded px-3 py-2 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container';
+
+        const waUrl = `https://wa.me/${FLASHZAP_CONFIG.whatsappSupportNumber}?text=${encodeURIComponent(message)}`;
+        formFeedback.textContent = 'Solicitação validada! Redirecionando para o WhatsApp de suporte...';
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    // =========================================================
+    // 5. MODAL DE VÍDEO DOS TUTORIAIS
+    // =========================================================
+    const videoModal = document.getElementById('tutorial-video-modal');
+    const modalModule = document.getElementById('modal-video-module');
+    const modalTitle = document.getElementById('modal-video-title');
+    const modalContainer = document.getElementById('modal-video-container');
+    const modalClose = document.getElementById('modal-video-close');
+
+    document.querySelectorAll('[data-tutorial-trigger]').forEach((card) => {
+      const openModal = () => {
+        const mod = card.getAttribute('data-module') || '';
+        const title = card.getAttribute('data-title') || '';
+        const videoType = card.getAttribute('data-video-type') || 'youtube';
+        const videoUrl = card.getAttribute('data-video-url') || '';
+
+        modalModule.textContent = mod;
+        modalTitle.textContent = title;
+
+        if (videoUrl) {
+          if (videoType === 'youtube') {
+            modalContainer.innerHTML = `<iframe class="w-full h-full rounded" src="${videoUrl}" title="${title}" allowfullscreen></iframe>`;
+          } else {
+            modalContainer.innerHTML = `<video class="w-full h-full rounded" controls src="${videoUrl}"></video>`;
+          }
+        } else {
+          modalContainer.innerHTML = `<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Área reservada para vídeo (${mod}). Insira o link do YouTube ou arquivo de vídeo no atributo <code class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">data-video-url</code> deste módulo.</p>`;
+        }
+
+        videoModal.hidden = false;
+      };
+
+      card.addEventListener('click', openModal);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal();
+        }
+      });
+    });
+
+    if (modalClose && videoModal) {
+      modalClose.addEventListener('click', () => {
+        videoModal.hidden = true;
+        modalContainer.innerHTML = '';
+      });
+      videoModal.addEventListener('click', (e) => {
+        if (e.target === videoModal) {
+          videoModal.hidden = true;
+          modalContainer.innerHTML = '';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

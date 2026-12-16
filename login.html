@@ -3,50 +3,193 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - kr store</title>
-    <link rel="stylesheet" href="css/landing.css">
+    <title>Entrar no Gerenciador | WG Tech</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <style>
-        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #000000; }
-        .login-card { background: white; padding: 40px; border-radius: 10px; width: 100%; max-width: 400px; text-align: center; }
-        .login-card h2 { margin-bottom: 20px; color: #333; }
-        .form-group { margin-bottom: 15px; text-align: left; }
-        input { padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px; width: 100%; box-sizing: border-box;}
-        .btn-login { width: 100%; padding: 12px; background: #B5B9F0; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        body {
+            background-color: #111827;
+            color: #1f2937;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px 30px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .auth-header img {
+            max-width: 160px;
+            max-height: 48px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .auth-header h1 {
+            font-size: 1.35rem;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .auth-header p {
+            font-size: 0.88rem;
+            color: #6b7280;
+        }
+
+        .btn-google {
+            width: 100%;
+            padding: 12px;
+            background: #ffffff;
+            color: #1f2937;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .btn-google:hover {
+            background: #f9fafb;
+        }
+
+        .divisor {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0;
+            color: #9ca3af;
+            font-size: 0.8rem;
+        }
+
+        .divisor::before,
+        .divisor::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .divisor span {
+            padding: 0 12px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #374151;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus {
+            outline: 2px solid #25D366;
+            border-color: transparent;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 13px;
+            background-color: #111827;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.98rem;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.92;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 0.88rem;
+            color: #6b7280;
+        }
+
+        .auth-footer a {
+            color: #111827;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
-    <div class="login-card">
-        <h2>kr STORE ADMIN</h2>
-        <div class="form-group">
-            <label>E-mail</label>
-            <input type="email" id="email" placeholder="seu@email.com">
+
+    <div class="auth-card">
+        <div class="auth-header">
+            <img src="img/logo-wgtech.png" alt="WG Tech" onerror="this.style.display='none'">
+            <h1>Acessar Painel</h1>
+            <p>Gerencie os produtos e pedidos da sua loja</p>
         </div>
-        <div class="form-group">
-            <label>Senha</label>
-            <input type="password" id="password" placeholder="******">
+
+     
+
+        <div class="divisor"><span>ou entre com seu e-mail</span></div>
+
+        <form id="form-login">
+            <div class="form-group">
+                <label for="login-email">E-mail</label>
+                <input type="email" id="login-email" placeholder="seuemail@exemplo.com" required>
+            </div>
+            <div class="form-group">
+                <label for="login-senha">Senha</label>
+                <input type="password" id="login-senha" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-primary" id="btn-entrar">Entrar no Painel</button>
+        </form>
+
+        <div class="auth-footer">
+            Ainda não tem catálogo? <a href="index.html#criar-loja">Criar minha loja grátis</a>
         </div>
-        <button  onclick="handleLogin()" class="btn-login">Entrar</button>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/config-supabase.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script>
-        async function handleLogin() {
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-
-            const { data, error } = await db.auth.signInWithPassword({
-                email: email,
-                password: password,
-            });
-
-            if (error) {
-                Swal.fire("Erro", "Usuário ou senha inválidos", "error");
-            } else {
-                window.location.href = "gerenciador.html";
-            }
-        }
-    </script>
+    <script src="js/auth.js"></script>
 </body>
 </html>
