@@ -340,7 +340,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </p>
             </div>
 
-            <a href="https://wa.me/5585997897220?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20para%20configurar%20minha%20loja%20no%20FlashZap%20Cat%C3%A1logo." target="_blank" rel="noopener noreferrer" data-editable-whatsapp="support" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="shrink-0 w-full lg:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-sm sm:px-gutter-md py-3 rounded border border-light-primary dark:border-dark-primary bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary/15 dark:hover:bg-dark-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <a href="https://wa.me/5585997897202?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20para%20configurar%20minha%20loja%20no%20FlashZap%20Cat%C3%A1logo." target="_blank" rel="noopener noreferrer" data-editable-whatsapp="support" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="shrink-0 w-full lg:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-sm sm:px-gutter-md py-3 rounded border border-light-primary dark:border-dark-primary bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary/15 dark:hover:bg-dark-primary/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
               <svg class="w-5 h-5 fill-current text-light-primary dark:text-dark-primary shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"></path>
               </svg>
@@ -756,7 +756,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     // 1. CONFIGURAÇÕES GERAIS DA LANDING PAGE
     // =========================================================
     const FLASHZAP_CONFIG = {
-      whatsappSupportNumber: '5585997897220',
+      whatsappSupportNumber: '5585997897202',
       supportEndpointUrl: '',
       signupUrl: '#criar-loja',
       loginUrl: 'login.html'
@@ -967,6 +967,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     // =========================================================
     // 4. ACCORDION DE AJUDA ("Não conseguiu criar sua loja?")
     // =========================================================
+        // =========================================================
+    // 4. ACCORDION DE AJUDA ("Não conseguiu criar sua loja?")
+    // =========================================================
     const troubleToggleBtn = document.getElementById('trouble-toggle-btn');
     const troublePanel = document.getElementById('trouble-accordion-panel');
     const troubleIcon = document.getElementById('trouble-toggle-icon');
@@ -978,6 +981,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (troubleIcon) {
           troubleIcon.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
         }
+        if (!isExpanded) {
+          setTimeout(() => document.getElementById('help-name')?.focus(), 150);
+        }
+      });
+    }
+
+    // Máscara automática para o telefone no formulário de ajuda
+    const helpWhatsappInput = document.getElementById('help-whatsapp');
+    if (helpWhatsappInput) {
+      helpWhatsappInput.addEventListener('input', (e) => {
+        let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+        if (v.length > 6) {
+          v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+        } else if (v.length > 2) {
+          v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+        } else if (v.length > 0) {
+          v = `(${v}`;
+        }
+        e.target.value = v;
       });
     }
 
@@ -987,25 +1009,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       supportForm.addEventListener('submit', (event) => {
         event.preventDefault();
         const fullName = document.getElementById('help-name').value.trim();
-        const whatsapp = document.getElementById('help-whatsapp').value.trim();
+        const whatsappRaw = document.getElementById('help-whatsapp').value.trim();
+        const whatsappDigits = whatsappRaw.replace(/\D/g, '');
         const difficulty = document.getElementById('help-difficulty').value.trim();
 
-        if (!fullName || !whatsapp || !difficulty) {
+        if (!fullName || whatsappDigits.length < 10 || !difficulty) {
           formFeedback.hidden = false;
           formFeedback.className = 'font-body text-body-sm rounded px-3 py-2 bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container';
-          formFeedback.textContent = 'Preencha seu nome completo, número de WhatsApp e selecione a dificuldade.';
+          formFeedback.textContent = 'Preencha seu nome completo, um WhatsApp válido com DDD e selecione a dificuldade.';
           return;
         }
 
-        const message = `Olá! Preciso de ajuda no FlashZap Catálogo.\nNome: ${fullName}\nWhatsApp: ${whatsapp}\nDificuldade: ${difficulty}`;
+        const message = [
+          'Olá! Preciso de ajuda no *FlashZap Catálogo*.',
+          `*Nome:* ${fullName}`,
+          `*WhatsApp:* ${whatsappRaw}`,
+          `*Dificuldade:* ${difficulty}`
+        ].join('\n');
+
         formFeedback.hidden = false;
         formFeedback.className = 'font-body text-body-sm rounded px-3 py-2 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container';
+        formFeedback.textContent = 'Abrindo seu WhatsApp com os dados preenchidos...';
 
         const waUrl = `https://wa.me/${FLASHZAP_CONFIG.whatsappSupportNumber}?text=${encodeURIComponent(message)}`;
-        formFeedback.textContent = 'Solicitação validada! Redirecionando para o WhatsApp de suporte...';
-        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        const novaAba = window.open(waUrl, '_blank', 'noopener,noreferrer');
+        if (!novaAba) {
+          window.location.href = waUrl;
+        }
       });
     }
+
 
     // =========================================================
     // 5. MODAL DE VÍDEO DOS TUTORIAIS
