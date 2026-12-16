@@ -42,12 +42,12 @@ function preencherCabecalhoLoja(loja) {
     if (sidebarNome) sidebarNome.textContent = loja.nome;
     if (topbarTitulo) topbarTitulo.textContent = `Loja: ${loja.nome}`;
     if (topbarSlug) topbarSlug.textContent = `Rota: /${loja.slug}`;
-    if (btnVitrine) btnVitrine.href = `catalogo.html?loja=${loja.slug}`;
+    if (btnVitrine) btnVitrine.href = `/${loja.slug}`;
 }
 
 function copiarLinkLoja() {
     if (!lojaAdmin) return;
-    const urlLoja = `${window.location.origin}/catalogo.html?loja=${lojaAdmin.slug}`;
+    const urlLoja = `${window.location.origin}/${lojaAdmin.slug}`;
     navigator.clipboard.writeText(urlLoja);
     Swal.fire({
         toast: true,
