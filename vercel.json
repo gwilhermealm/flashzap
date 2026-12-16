@@ -1,10 +1,10 @@
 {
-  "cleanUrls": true,
   "rewrites": [
     { "source": "/login", "destination": "/login.html" },
+    { "source": "/gerenciador", "destination": "/gerenciador.html" },
     { "source": "/cadastro", "destination": "/cadastro.html" },
     { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/:slug", "destination": "/catalogo.html" },
-    { "source": "/gerenciador", "destination": "/gerenciador.html" }
+    { "source": "/:slug", "destination": "/catalogo.html" }
   ]
 }
+
