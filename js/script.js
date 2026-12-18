@@ -167,21 +167,79 @@ async function iniciarCatalogo() {
     }
 
     // Verifica se o plano ou trial estão ativos
+      // Verifica se o plano ou trial estão ativos (e dentro da validade)
     const agora = new Date();
-    const trialValido = loja.plano_status === 'trial' && new Date(loja.trial_expira_em) > agora;
-    const planoAtivo = loja.plano_status === 'ativo';
+    const expiraEm = loja.trial_expira_em ? new Date(loja.trial_expira_em) : null;
+    const trialValido = loja.plano_status === 'trial' && expiraEm && expiraEm > agora;
+    const planoAtivo = loja.plano_status === 'ativo' && (!expiraEm || expiraEm > agora);
 
     if (!planoAtivo && !trialValido) {
+        // Garante que a página apareça (remove tela de loading/invisível)
+        document.documentElement.classList.add('tema-pronto');
+        document.title = `${loja.nome} | Loja Indisponível`;
+
+        // Aplica a cor/tema básico da loja (opcional, para manter o visual)
+        aplicarIdentidadeDaLoja(loja);
+
+        // Esconde slider, letreiro, barras de categoria e seletor de tamanho
+        const elementosEsconder = [
+            document.getElementById('loja-slider'),
+            document.querySelector('.marquee-container'),
+            document.getElementById('nav-categorias-dinamico'),
+            document.querySelector('.tamanho-cards'),
+            document.querySelector('.cardcout'),
+            document.querySelector('.menu')
+        ];
+        elementosEsconder.forEach(el => {
+            if (el) el.style.display = 'none';
+        });
+
+        // Exibe o aviso de loja bloqueada/suspensa na vitrine
+        const zapLimpo = String(loja.whatsapp || '').replace(/\D/g, '');
+        const zapDDI = zapLimpo.length <= 11 ? `55${zapLimpo}` : zapLimpo;
+
         if (vitrine) {
+            vitrine.style.display = 'block';
             vitrine.innerHTML = `
-                <div style="text-align:center; padding:60px 20px; width:100%;">
-                    <h2>Catálogo temporariamente indisponível</h2>
-                    <p>Entre em contato diretamente com o lojista.</p>
+                <div style="
+                    max-width: 480px;
+                    margin: 80px auto;
+                    padding: 40px 25px;
+                    text-align: center;
+                    background: var(--background-cor-secundaria, #32353d);
+                    color: var(--cor-texto, #ffffff);
+                    border-radius: 16px;
+                    border: 1px solid rgba(255,255,255,0.1);
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                ">
+                    <span class="material-symbols-outlined" style="font-size: 56px; color: #ef4444; margin-bottom: 12px;">
+                        block
+                    </span>
+                    <h2 style="margin: 0 0 10px; font-size: 1.5rem;">
+                        Catálogo Temporariamente Indisponível
+                    </h2>
+                    <p style="margin: 0 0 24px; opacity: 0.85; line-height: 1.5;">
+                        Esta loja está suspensa no momento. Se você é cliente, entre em contato diretamente com o lojista.
+                    </p>
+                    ${zapLimpo ? `
+                        <a href="https://wa.me/${zapDDI}" target="_blank" style="
+                            display: inline-block;
+                            background: #25D366;
+                            color: #ffffff;
+                            text-decoration: none;
+                            padding: 12px 24px;
+                            border-radius: 8px;
+                            font-weight: bold;
+                        ">
+                            Falar no WhatsApp
+                        </a>
+                    ` : ''}
                 </div>
             `;
         }
         return;
     }
+
 
     lojaAtual = loja;
     // Salva os dados da loja atual para o pagamento.html conseguir ler o WhatsApp e Nome depois

@@ -138,7 +138,7 @@ function renderizarTabelaLojas(lojas) {
                         <button class="btn-acao btn-trial" onclick="alterarPlanoLoja('${loja.id}', 'trial', 7)" title="Liberar 7 dias de teste">
                             +7d Trial
                         </button>
-                        <button class="btn-acao btn-bloquear" onclick="alterarPlanoLoja('${loja.id}', 'inativo', 0)" title="Suspender loja">
+                        <button class="btn-acao btn-bloquear" onclick="alterarPlanoLoja('${loja.id}', 'cancelado', 0)" title="Suspender loja">
                             Bloquear
                         </button>
                         ${zapLimpo ? `<a class="btn-acao btn-zap" href="https://wa.me/${zapDDI}?text=${msgCobranca}" target="_blank">WhatsApp</a>` : ''}
