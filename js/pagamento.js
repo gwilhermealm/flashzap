@@ -171,6 +171,7 @@ formCheckout.addEventListener('submit', (evento) => {
     const formaPagamento = document.getElementById('forma-pagamento').value;
     const taxaEntrega = document.getElementById('tx-entrega').textContent;
     const totalGeral = document.getElementById('total').textContent;
+    const observacoes = document.getElementById('observacoes').value.trim();
 
     const mensagemFinal = 
 `*NOVO PEDIDO - ${lojaCheckout.nome.toUpperCase()}* 📦
@@ -182,6 +183,9 @@ Cidade: ${cidade} | CEP: ${cep}
 
 *🛒 Itens do Pedido:*
 ${itensFormatados}
+
+*Observações do Cliente:*
+${observacoes || 'Nenhuma observação.'}
 
 *Resumo do Pedido:*
 Taxa de Entrega: ${taxaEntrega}
